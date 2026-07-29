@@ -130,13 +130,6 @@ function afficherRando(e) {
     flyer.alt = `Flyer ${e.titre}`;
   }
 }
-  // FLYER
-  const flyer = document.querySelector('.flyer-img');
-  if (flyer && e.image) {
-    flyer.src = e.image;
-    flyer.alt = `Flyer ${e.titre}`;
-  }
-
 
 // --- ARCHIVES (anciennes randos + lien Facebook) ---
 function afficherArchives() {
