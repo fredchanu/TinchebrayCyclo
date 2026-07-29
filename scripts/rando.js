@@ -89,7 +89,7 @@ function afficherRando(e) {
 
       <p>
         Cette année, la Tinch'Bike soutient <strong>Octobre Rose</strong>.
-        Une partie des bénéfices sera reversée à l'association et
+        Les dons seront reversés à l'association et
         chaque participante recevra un tee-shirt Octobre Rose offert
         (dans la limite des stocks disponibles).
       </p>
@@ -108,7 +108,7 @@ function afficherRando(e) {
       <hr>
 
       <p>
-        <strong>📝 Inscriptions :</strong><br>
+        <strong>📝 Inscriptions et dons :</strong><br>
         En ligne via HelloAsso ou directement sur place le jour de la randonnée.
       </p>
 
