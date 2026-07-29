@@ -136,7 +136,7 @@ function afficherRando(e) {
     flyer.src = e.image;
     flyer.alt = `Flyer ${e.titre}`;
   }
-}
+
 
 // --- ARCHIVES (anciennes randos + lien Facebook) ---
 function afficherArchives() {
