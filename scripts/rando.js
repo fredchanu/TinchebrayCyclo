@@ -68,7 +68,7 @@ function afficherRando(e) {
 
       <ul>
         <li><strong>🚴 VTT :</strong> 4 parcours de 19, 21, 24 et 32 km.</li>
-        <li><strong>🚲 Route :</strong> 2 parcours avec variantes de 27 à 39 km.</li>
+        <li><strong>🚲 Route :</strong> 2 parcours de 27 et 35 km avec variantes de 33 à 39 km.</li>
         <li><strong>🥾 Marche :</strong> circuit de 10 km.</li>
       </ul>
 
