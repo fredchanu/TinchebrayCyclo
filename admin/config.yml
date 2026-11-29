@@ -8,6 +8,16 @@ locale: fr
 media_folder: "images/uploads"
 public_folder: "/images/uploads"
 
+# Optimisation automatique des photos ajoutées depuis le CMS.
+media_processing:
+  enabled: true
+  format:
+    enabled: true
+    default: webp
+  quality: 82
+  strip_metadata: true
+  width: 1920
+
 collections:
   - name: actus
     label: Actualités
@@ -104,6 +114,7 @@ collections:
                 collapsed: true
                 minimize_collapsed: true
                 label_singular: Ajouter une photo
+                hint: "Ajoutez les photos une par une. Elles seront affichées dans un carrousel 3D sur le site."
                 field:
                   label: Photo de l'album
                   name: photo
