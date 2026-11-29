@@ -60,7 +60,7 @@
     });
   }
 
-  function renderEvent(event) {
+  function renderEvent(event, galleryPhotoCount = 0) {
     const root = $("#tcUpcomingEvent");
     if (!root) return;
 
@@ -77,8 +77,7 @@
 
     const image = safeImage(event.image);
     const registration = safeExternalUrl(event.lien);
-    const photoCount = Array.isArray(event.photos) ? event.photos.map((photo) => safeImage(typeof photo === "string" ? photo : photo?.photo || photo?.image)).filter(Boolean).length : 0;
-    const galleryLink = photoCount ? `<a class="tc-button tc-button--outline" href="galerie.html?event=${encodeURIComponent(slugify(event.titre))}">Voir les photos (${photoCount})</a>` : "";
+    const galleryLink = galleryPhotoCount ? `<a class="tc-button tc-button--outline" href="galerie.html?event=${encodeURIComponent(slugify(event.titre))}">Voir les photos (${galleryPhotoCount})</a>` : "";
     const date = formatDate(event.date, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     root.innerHTML = `
       <article class="tc-event-card">
@@ -100,13 +99,20 @@
 
   async function loadUpcomingEvent() {
     try {
-      const data = await loadJson("/content/evenements.json");
+      const [data, galleryData] = await Promise.all([
+        loadJson("/content/evenements.json"),
+        loadJson("/content/galeries.json").catch(() => ({ galeries: [] }))
+      ]);
       const today = new Date();
       today.setHours(0, 0, 0, 0);
       const events = (Array.isArray(data.evenements) ? data.evenements : [])
         .filter((event) => event.date && new Date(event.date) >= today)
         .sort((a, b) => new Date(a.date) - new Date(b.date));
-      renderEvent(events[0] || null);
+      const event = events[0] || null;
+      const album = event && (Array.isArray(galleryData.galeries) ? galleryData.galeries : [])
+        .find((item) => slugify(item.titre) === slugify(event.titre));
+      const photoCount = album && Array.isArray(album.photos) ? album.photos.length : 0;
+      renderEvent(event, photoCount);
     } catch (error) {
       console.error("Chargement des événements impossible :", error);
       renderEvent(null);
