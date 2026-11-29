@@ -31,7 +31,7 @@
   <header class="tc-header">
     <div class="tc-container tc-header-inner">
       <a class="tc-brand" href="index.html" aria-label="Tinchebray Cyclo, accueil">
-        <img src="/assets/logo.png" alt="">
+        <img data-site-image="images.identite.logo" src="/assets/logo.png" alt="">
         <span class="tc-brand-name"><span>Tinchebray</span><span>Cyclo</span></span>
       </a>
 
@@ -59,7 +59,7 @@
   </header>
 
   <main>
-    <section class="tc-hero">
+    <section class="tc-hero" data-site-background="images.accueil.hero">
       <div class="tc-container">
         <div class="tc-hero-content">
           <div class="tc-hero-kicker">Tinchebray Cyclo</div>
@@ -105,7 +105,7 @@
         </div>
         <div class="tc-practice-grid">
           <a class="tc-practice-card" href="index.html#pratiques">
-            <img src="/assets/hero.webp" alt="Sortie vélo dans le bocage" loading="lazy">
+            <img data-site-image="images.accueil.route" src="/assets/hero.webp" alt="Sortie vélo dans le bocage" loading="lazy">
             <div class="tc-practice-content">
               <span class="tc-practice-label">Sur route</span>
               <h3>Route</h3>
@@ -114,7 +114,7 @@
             </div>
           </a>
           <a class="tc-practice-card" href="index.html#pratiques">
-            <img src="/images/uploads/img_2838.jpg" alt="Pratique du vélo tout terrain" loading="lazy">
+            <img data-site-image="images.accueil.vtt" src="/images/uploads/img_2838.jpg" alt="Pratique du vélo tout terrain" loading="lazy">
             <div class="tc-practice-content">
               <span class="tc-practice-label">Sur les chemins</span>
               <h3>VTT</h3>
@@ -129,7 +129,7 @@
     <section class="tc-section tc-section--white">
       <div class="tc-container tc-club-grid">
         <div class="tc-club-photo">
-          <img src="/assets/histoire.webp" alt="L'histoire de Tinchebray Cyclo" loading="lazy">
+          <img data-site-image="images.accueil.club" src="/assets/histoire.webp" alt="L'histoire de Tinchebray Cyclo" loading="lazy">
           <div class="tc-photo-tag"><strong>1979</strong><span>Année de création du club</span></div>
         </div>
         <div class="tc-club-copy">
@@ -195,7 +195,7 @@
       <div class="tc-footer-main">
         <div>
           <a class="tc-footer-brand" href="index.html">
-            <img src="/assets/logo.png" alt="">
+            <img data-site-image="images.identite.logo" src="/assets/logo.png" alt="">
             <strong>Tinchebray<span>Cyclo</span></strong>
           </a>
           <p>Un club de vélo à Tinchebray-Bocage, où l’on partage les sorties et le plaisir de rouler ensemble.</p>
@@ -225,7 +225,7 @@
     </div>
   </footer>
 
-  <script src="/scripts/refonte-home.js" defer></script>
+  <script src="/scripts/site-content.js" defer></script><script src="/scripts/refonte-home.js" defer></script>
 
   <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
   <script>
