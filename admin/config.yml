@@ -156,12 +156,16 @@ collections:
                     multiple: false
               - label: Photos de l'album
                 name: photos
-                widget: image
-                required: false
-                hint: "Sélectionnez plusieurs photos en une seule fois. Vous pourrez ensuite les réordonner directement ici."
-                media_library:
-                  config:
-                    multiple: true
+                widget: list
+                default: []
+                collapsed: true
+                minimize_collapsed: true
+                label_singular: Ajouter une photo
+                hint: "Ajoutez les photos une par une. Elles pourront ensuite être réordonnées dans l'album."
+                field:
+                  label: Photo
+                  name: photo
+                  widget: image
 
   - name: photos
     label: Photos du site
