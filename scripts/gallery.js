@@ -29,13 +29,13 @@
   const lightboxImage = $("#tcLightboxImage");
   const lightboxCaption = $("#tcLightboxCaption");
 
-  function eventPhotos(event) {
-    return (Array.isArray(event.photos) ? event.photos : []).map(photoPath).filter(Boolean);
+  function albumPhotos(album) {
+    return (Array.isArray(album.photos) ? album.photos : []).map(photoPath).filter(Boolean);
   }
-  function albumCard(event) {
-    const images = eventPhotos(event);
-    const cover = safeImage(event.image) || images[0];
-    const title = event.titre || "Album du club";
+  function albumCard(album) {
+    const images = albumPhotos(album);
+    const cover = safeImage(album.couverture) || images[0];
+    const title = album.titre || "Album du club";
     return `<article class="tc-gallery-album-card">
       <a href="galerie.html?event=${encodeURIComponent(slugify(title))}" aria-label="Ouvrir l'album ${escapeHtml(title)}">
         <div class="tc-gallery-album-cover">
@@ -44,17 +44,17 @@
           <span class="tc-gallery-album-open">Voir l'album</span>
         </div>
         <div class="tc-gallery-album-info">
-          <time>${escapeHtml(formatDate(event.date))}</time>
+          <time>${escapeHtml(formatDate(album.date))}</time>
           <h3>${escapeHtml(title)}</h3>
           <span>Découvrir les photos <span aria-hidden="true">→</span></span>
         </div>
       </a>
     </article>`;
   }
-  function renderAlbumList(events) {
-    const albums = events.filter((event) => eventPhotos(event).length)
+  function renderAlbumList(albums) {
+    const visibleAlbums = albums.filter((album) => albumPhotos(album).length)
       .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
-    albumGrid.innerHTML = albums.length ? albums.map(albumCard).join("") : `<div class="tc-gallery-empty">
+    albumGrid.innerHTML = visibleAlbums.length ? visibleAlbums.map(albumCard).join("") : `<div class="tc-gallery-empty">
       <span class="tc-gallery-empty-mark" aria-hidden="true">TC</span>
       <h3>Les albums arrivent bientôt.</h3>
       <p>Les photos seront ajoutées ici au fil des événements du club.</p>
@@ -127,16 +127,16 @@
     document.body.classList.remove("tc-lightbox-open");
     if (lastFocusedElement && typeof lastFocusedElement.focus === "function") lastFocusedElement.focus();
   }
-  function renderAlbum(event) {
-    currentEvent = event;
-    photos = eventPhotos(event);
+  function renderAlbum(album) {
+    currentEvent = album;
+    photos = albumPhotos(album);
     if (!photos.length) {
       albumGrid.innerHTML = '<p class="tc-empty-state">Cet album ne contient pas encore de photos.</p>';
       return;
     }
     activeIndex = 0;
-    const title = event.titre || "Album photo";
-    const description = event.description || "Retrouvez les photos de cet événement de Tinchebray Cyclo.";
+    const title = album.titre || "Album photo";
+    const description = album.description || "Retrouvez les photos de cet album de Tinchebray Cyclo.";
     $("#tcGalleryPageTitle").textContent = title;
     $("#tcGalleryPageIntro").textContent = description;
     $("#tcGalleryBreadcrumb").textContent = title;
@@ -144,7 +144,7 @@
     $("#tcGalleryAlbumDescription").textContent = description;
     document.title = `${title} | Galerie photos — Tinchebray Cyclo`;
     const hero = $(".tc-page-hero");
-    const cover = safeImage(event.image) || photos[0];
+    const cover = safeImage(album.couverture) || photos[0];
     if (hero && cover) hero.style.setProperty("--tc-page-image", `url("${cover.replace(/["\\]/g, "")}")`);
     listSection.hidden = true;
     detailSection.hidden = false;
@@ -157,16 +157,16 @@
   async function init() {
     if (!albumGrid || !listSection || !detailSection) return;
     try {
-      const response = await fetch("/content/evenements.json", { cache: "no-store" });
-      if (!response.ok) throw new Error("Impossible de charger les événements.");
+      const response = await fetch("/content/galeries.json", { cache: "no-store" });
+      if (!response.ok) throw new Error("Impossible de charger les galeries photos.");
       const data = await response.json();
-      const events = Array.isArray(data.evenements) ? data.evenements : [];
+      const albums = Array.isArray(data.galeries) ? data.galeries : [];
       const requestedSlug = new URLSearchParams(window.location.search).get("event");
       if (requestedSlug) {
-        const event = events.find((item) => slugify(item.titre) === requestedSlug);
-        if (!event) { showMessage("L'événement demandé n'a pas été trouvé."); return; }
-        renderAlbum(event);
-      } else renderAlbumList(events);
+        const album = albums.find((item) => slugify(item.titre) === requestedSlug);
+        if (!album) { showMessage("Cet album n'a pas été trouvé."); return; }
+        renderAlbum(album);
+      } else renderAlbumList(albums);
     } catch (error) {
       console.error(error);
       showMessage("Les albums ne sont pas disponibles pour le moment.");
