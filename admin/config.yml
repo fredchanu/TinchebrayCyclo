@@ -1,6 +1,6 @@
 backend:
   name: git-gateway
-  # Sur la prévisualisation, on isole les publications de la branche principale.
+  # Configuration temporaire pour les tests. À remettre sur main avant publication.
   branch: refonte
 
 locale: fr
@@ -11,58 +11,214 @@ public_folder: "/images/uploads"
 collections:
   - name: actus
     label: Actualités
+    label_singular: Actualité
+    description: "Ajouter une actualité ou modifier un article déjà publié."
     files:
       - file: "content/actus.json"
-        label: Liste des actualités
+        label: Articles du club
         name: actus
         fields:
           - label: Actualités
             name: actus
             widget: list
+            label_singular: Ajouter une actualité
+            summary: "{{fields.title}}"
+            collapsed: true
+            add_to_top: true
             fields:
               - { label: Titre, name: title, widget: string }
-              - { label: URL simplifiée, name: slug, widget: string, required: false, hint: "Facultatif. Exemple : retour-tinchbike-2027. Si vide, l'URL est calculée à partir du titre." }
-              - { label: Date, name: date, widget: datetime }
-              - { label: Texte, name: text, widget: text }
-              - { label: Image principale (ancien format), name: image, widget: image, required: false }
-              - label: Galerie photos
+              - label: Date de publication
+                name: date
+                widget: datetime
+                default: "{{now}}"
+              - label: Texte de l'actualité
+                name: text
+                widget: text
+                rows: 8
+                hint: "Racontez la sortie ou l'information. Un retour à la ligne crée un nouveau paragraphe."
+              - label: Photo principale (facultatif)
+                name: image
+                widget: image
+                required: false
+                media_library:
+                  config:
+                    multiple: false
+              - label: Galerie photos (facultatif)
                 name: images
                 widget: list
                 required: false
+                collapsed: true
+                minimize_collapsed: true
+                label_singular: Ajouter une photo
+                summary: "{{fields.image}}"
                 field:
                   label: Photo
                   name: image
                   widget: image
-
-  - name: tarifs
-    label: Tarifs licences
-    files:
-      - label: Tarifs en vigueur
-        name: tarifs
-        file: content/tarifs.json
-        fields:
-          - { label: Année, name: annee, widget: string }
-          - label: Licences
-            name: licences
-            widget: list
-            fields:
-              - { label: Catégorie, name: type, widget: string }
-              - { label: Tarif, name: tarif, widget: string }
+                  media_library:
+                    config:
+                      multiple: false
+              - label: Adresse personnalisée (facultatif)
+                name: slug
+                widget: string
+                required: false
+                hint: "À laisser vide dans la plupart des cas. Le site crée automatiquement l'adresse à partir du titre."
 
   - name: evenements
     label: Événements
+    label_singular: Événement
+    description: "Ajouter les prochains rendez-vous du club et mettre à jour les événements passés."
     files:
-      - file: content/evenements.json
-        label: Liste des événements
+      - file: "content/evenements.json"
+        label: Rendez-vous du club
         name: evenements
         fields:
           - label: Événements
             name: evenements
             widget: list
+            label_singular: Ajouter un événement
+            summary: "{{fields.titre}} — {{fields.date}}"
+            collapsed: true
+            add_to_top: true
             fields:
-              - { label: Année, name: annee, widget: number }
-              - { label: Titre, name: titre, widget: string }
-              - { label: Date et heure, name: date, widget: datetime }
-              - { label: Description, name: description, widget: text }
-              - { label: Affiche ou photo, name: image, widget: image, required: false }
-              - { label: Lien d'inscription (HelloAsso), name: lien, widget: string, required: false }
+              - { label: Nom de l'événement, name: titre, widget: string }
+              - label: Date et heure
+                name: date
+                widget: datetime
+                default: "{{now}}"
+              - label: Description
+                name: description
+                widget: text
+                rows: 5
+              - label: Affiche ou photo (facultatif)
+                name: image
+                widget: image
+                required: false
+                media_library:
+                  config:
+                    multiple: false
+              - label: Lien d'inscription (facultatif)
+                name: lien
+                widget: string
+                required: false
+                hint: "Collez ici le lien HelloAsso ou le lien utile pour les participants."
+              - label: Année (facultatif)
+                name: annee
+                widget: number
+                required: false
+                hint: "La date suffit pour afficher l'événement. Ce champ peut rester vide."
+
+  - name: photos
+    label: Photos du site
+    description: "Changer les grandes photos des pages et les portraits du bureau."
+    files:
+      - file: "content/site.json"
+        label: Photos des pages et bureau
+        name: photos_site
+        fields:
+          - label: Images des pages
+            name: images
+            widget: object
+            fields:
+              - label: Identité du club
+                name: identite
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Logo du club, name: logo, widget: image, required: false }
+              - label: Accueil
+                name: accueil
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Grande photo d'accueil, name: hero, widget: image, required: false, hint: "Image large, idéalement paysage." }
+                  - { label: Photo de la carte Route, name: route, widget: image, required: false }
+                  - { label: Photo de la carte VTT, name: vtt, widget: image, required: false }
+                  - { label: Photo de présentation du club, name: club, widget: image, required: false }
+              - label: Page Le club
+                name: club
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Grande photo de la page, name: hero, widget: image, required: false }
+                  - { label: Photo historique, name: histoire, widget: image, required: false }
+              - label: Page École cyclo
+                name: ecole
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Grande photo de la page, name: hero, widget: image, required: false }
+                  - { label: Photo de présentation, name: photo, widget: image, required: false }
+              - label: Page Actualités
+                name: actualites
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Grande photo de la page, name: hero, widget: image, required: false }
+              - label: Page Événements
+                name: evenements
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Grande photo de la page, name: hero, widget: image, required: false }
+              - label: Page Nous rejoindre
+                name: adhesion
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Grande photo de la page, name: hero, widget: image, required: false }
+                  - { label: Photo de présentation, name: photo, widget: image, required: false }
+              - label: Page Contact
+                name: contact
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Grande photo de la page, name: hero, widget: image, required: false }
+              - label: Page Mentions légales
+                name: mentions_legales
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Grande photo de la page, name: hero, widget: image, required: false }
+              - label: Image de partage
+                name: partage
+                widget: image
+                required: false
+                hint: "Image utilisée lorsque le site est partagé sur les réseaux sociaux."
+          - label: Membres du bureau
+            name: bureau
+            widget: list
+            collapsed: true
+            add_to_top: false
+            label_singular: Ajouter un membre
+            summary: "{{fields.nom}} — {{fields.fonction}}"
+            fields:
+              - { label: Nom et prénom, name: nom, widget: string }
+              - { label: Fonction au bureau, name: fonction, widget: string }
+              - label: Photo
+                name: photo
+                widget: image
+                required: false
+                media_library:
+                  config:
+                    multiple: false
+
+  - name: tarifs
+    label: Tarifs licences
+    label_singular: Licence
+    description: "Mettre à jour les tarifs des licences du club."
+    files:
+      - file: "content/tarifs.json"
+        label: Tarifs en vigueur
+        name: tarifs
+        fields:
+          - { label: Année, name: annee, widget: string }
+          - label: Licences
+            name: licences
+            widget: list
+            collapsed: true
+            summary: "{{fields.type}} — {{fields.tarif}}"
+            label_singular: Ajouter une licence
+            fields:
+              - { label: Catégorie, name: type, widget: string }
+              - { label: Tarif, name: tarif, widget: string }
