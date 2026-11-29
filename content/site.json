@@ -33,6 +33,9 @@
     "club": {
       "hero": "/assets/histoire.webp",
       "histoire": "/assets/histoire.webp"
+    },
+    "galerie": {
+      "hero": "/assets/hero.webp"
     }
   },
   "bureau": [
