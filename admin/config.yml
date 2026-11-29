@@ -111,6 +111,7 @@ collections:
                 name: photos
                 widget: list
                 required: false
+                default: []
                 collapsed: true
                 minimize_collapsed: true
                 label_singular: Ajouter une photo
