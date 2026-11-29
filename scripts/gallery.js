@@ -12,7 +12,7 @@
     value && typeof value === "object" ? safeImage(value.photo || value.image || value.src) : "";
   const slugify = (value) => String(value || "").normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "").toLowerCase().trim()
-    .replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const formatDate = (value) => {
     const date = new Date(value);
     return Number.isNaN(date.getTime()) ? "" : new Intl.DateTimeFormat("fr-FR", {
