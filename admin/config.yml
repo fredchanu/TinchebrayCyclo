@@ -97,6 +97,17 @@ collections:
                 media_library:
                   config:
                     multiple: false
+              - label: Photos de l'album (facultatif)
+                name: photos
+                widget: list
+                required: false
+                collapsed: true
+                minimize_collapsed: true
+                label_singular: Ajouter une photo
+                field:
+                  label: Photo de l'album
+                  name: photo
+                  widget: image
               - label: Lien d'inscription (facultatif)
                 name: lien
                 widget: string
@@ -170,6 +181,12 @@ collections:
                   - { label: Photo de présentation, name: photo, widget: image, required: false }
               - label: Page Contact
                 name: contact
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Grande photo de la page, name: hero, widget: image, required: false }
+              - label: Page Galerie photos
+                name: galerie
                 widget: object
                 collapsed: true
                 fields:
