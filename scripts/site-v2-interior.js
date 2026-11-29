@@ -147,50 +147,12 @@
       root.innerHTML = '<p class="tc-empty-state">Les tarifs ne sont pas disponibles actuellement. Contactez le club pour les connaître.</p>';
     }
   }
-  async function renderParcours() {
-    const routeRoot = $("#tcParcoursRoute");
-    const vttRoot = $("#tcParcoursVtt");
-    if (!routeRoot && !vttRoot) return;
 
-    const localFile = (value) => {
-      const path = String(value || "").trim();
-      return path.startsWith("/documents/gpx/") && !path.includes("..") ? path : "";
-    };
-
-    try {
-      const data = await json("/content/parcours.json");
-      const items = Array.isArray(data.parcours) ? data.parcours : [];
-      const renderCard = (item) => {
-        const file = localFile(item.fichier);
-        const drive = safeHttps(item.lien);
-        const href = file || drive;
-        const distance = item.distance ? esc(item.distance) + " km" : "";
-        const elevation = item.denivele ? esc(item.denivele) + " m D+" : "";
-        return `<article class="tc-info-card tc-gpx-card">
-          <span class="tc-info-icon">${item.pratique === "vtt" ? "🚵" : "🚴"}</span>
-          <h3>${esc(item.titre || "Parcours du club")}</h3>
-          <div class="tc-gpx-metrics">${distance ? `<strong>${distance}</strong>` : ""}${elevation ? `<strong>${elevation}</strong>` : ""}</div>
-          ${item.description ? `<p>${esc(item.description)}</p>` : ""}
-          ${href ? `<a class="tc-button tc-gpx-download" href="${esc(href)}" ${file ? "download" : 'target="_blank" rel="noopener noreferrer"'}>Télécharger le GPX <span aria-hidden="true">↓</span></a>` : '<span class="tc-gpx-pending">Fichier GPX à ajouter</span>'}
-        </article>`;
-      };
-      const routeItems = items.filter(item => item.pratique === "route");
-      const vttItems = items.filter(item => item.pratique === "vtt");
-      const empty = '<p class="tc-empty-state">Les parcours seront ajoutés ici par le club.</p>';
-      if (routeRoot) routeRoot.innerHTML = routeItems.length ? routeItems.map(renderCard).join("") : empty;
-      if (vttRoot) vttRoot.innerHTML = vttItems.length ? vttItems.map(renderCard).join("") : empty;
-    } catch (error) {
-      console.error(error);
-      if (routeRoot) routeRoot.innerHTML = '<p class="tc-empty-state">Impossible de charger les parcours route.</p>';
-      if (vttRoot) vttRoot.innerHTML = '<p class="tc-empty-state">Impossible de charger les parcours VTT.</p>';
-    }
-  }
 
   document.addEventListener("DOMContentLoaded", () => {
     renderArticleList();
     renderArticleDetail();
     renderEvents();
     renderTariffs();
-    renderParcours();
   });
 })();
