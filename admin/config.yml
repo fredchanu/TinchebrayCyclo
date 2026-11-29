@@ -156,20 +156,12 @@ collections:
                     multiple: false
               - label: Photos de l'album
                 name: photos
-                widget: list
-                default: []
-                collapsed: true
-                minimize_collapsed: true
-                label_singular: Ajouter une photo
-                hint: "Cliquez sur Ajouter une photo pour chaque image. Les photos seront affichées dans le Cover Flow 3D."
-                field:
-                  label: Photo
-                  name: photo
-                  widget: image
-                  allow_multiple: false
-                  media_library:
-                    config:
-                      multiple: false
+                widget: image
+                required: false
+                hint: "Sélectionnez plusieurs photos en une seule fois. Vous pourrez ensuite les réordonner directement ici."
+                media_library:
+                  config:
+                    multiple: true
 
   - name: photos
     label: Photos du site
