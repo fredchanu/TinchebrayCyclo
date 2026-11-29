@@ -11,6 +11,11 @@
     return path.startsWith("/") && !path.startsWith("//") ? path : "";
   };
 
+  const slugify = (value) => String(value || "")
+    .normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
+    .toLowerCase().trim().replace(/['’]/g, "")
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
   const safeExternalUrl = (value) => {
     try {
       const url = new URL(value, window.location.origin);
@@ -72,6 +77,8 @@
 
     const image = safeImage(event.image);
     const registration = safeExternalUrl(event.lien);
+    const photoCount = Array.isArray(event.photos) ? event.photos.map((photo) => safeImage(typeof photo === "string" ? photo : photo?.photo || photo?.image)).filter(Boolean).length : 0;
+    const galleryLink = photoCount ? `<a class="tc-button tc-button--outline" href="galerie.html?event=${encodeURIComponent(slugify(event.titre))}">Voir les photos (${photoCount})</a>` : "";
     const date = formatDate(event.date, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     root.innerHTML = `
       <article class="tc-event-card">
@@ -84,6 +91,7 @@
           <p>${escapeHtml(event.description || "Les informations complémentaires seront communiquées prochainement.")}</p>
           <div class="tc-hero-actions">
             ${registration ? `<a class="tc-button" href="${escapeHtml(registration)}" target="_blank" rel="noopener noreferrer">Voir l'inscription <span class="tc-arrow">↗</span></a>` : ""}
+            ${galleryLink}
             <a class="tc-button tc-button--outline" href="evenements.html">Tous les événements</a>
           </div>
         </div>
