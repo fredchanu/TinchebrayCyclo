@@ -111,6 +111,8 @@
       const card = (e, isPast) => {
         const img = imagePath(e.image);
         const link = safeHttps(e.lien);
+        const photoCount = Array.isArray(e.photos) ? e.photos.map((photo) => imagePath(typeof photo === "string" ? photo : photo?.photo || photo?.image)).filter(Boolean).length : 0;
+        const galleryLink = photoCount ? `<a class="tc-read-more" href="galerie.html?event=${encodeURIComponent(slugify(e.titre))}">Voir les photos (${photoCount}) ↗</a>` : "";
         return `<article class="tc-event-item">
           ${img ? `<img src="${esc(img)}" alt="${esc(e.titre || "Événement du club")}" loading="lazy">` : ""}
           <div class="tc-event-body-light">
@@ -119,6 +121,7 @@
             <h3>${esc(e.titre || "Événement Tinchebray Cyclo")}</h3>
             <p>${esc(e.description || "")}</p>
             ${link && !isPast ? `<a class="tc-read-more" href="${esc(link)}" target="_blank" rel="noopener noreferrer">Inscriptions et informations ↗</a>` : ""}
+            ${galleryLink}
           </div></article>`;
       };
       if (upcomingRoot) upcomingRoot.innerHTML = upcoming.length ? upcoming.map(e => card(e,false)).join("") : '<p class="tc-empty-state">Aucun événement à venir n’est encore publié. Les prochains rendez-vous seront annoncés ici.</p>';
