@@ -337,3 +337,10 @@ body.tc-home {
   .tc-form { padding: 20px; }
   .tc-article-card img, .tc-event-item img { height: 205px; }
 }
+
+.tc-gpx-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.tc-gpx-metrics { display: flex; flex-wrap: wrap; gap: 9px; margin: 12px 0; }
+.tc-gpx-metrics strong { padding: 6px 10px; border-radius: 999px; background: rgba(73,89,76,.1); color: var(--tc-green); font-size: .82rem; }
+.tc-gpx-download { margin-top: 18px; min-height: 42px; padding: 10px 16px; }
+.tc-gpx-pending { display: inline-block; margin-top: 17px; color: var(--tc-muted); font-size: .8rem; font-weight: 700; }
+@media (max-width: 760px) { .tc-gpx-grid { grid-template-columns: 1fr; } }
