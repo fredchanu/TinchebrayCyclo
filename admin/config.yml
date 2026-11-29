@@ -20,6 +20,7 @@ collections:
             widget: "list"
             fields:
               - { label: "Titre", name: "title", widget: "string" }
+              - { label: "URL simplifiée (facultatif)", name: "slug", widget: "string", required: false, hint: "Exemple : retour-tinchbike-2027. Si le champ reste vide, il est calculé à partir du titre." }
               - { label: "Date", name: "date", widget: "datetime" }
               - { label: "Texte", name: "text", widget: "text" }
 
