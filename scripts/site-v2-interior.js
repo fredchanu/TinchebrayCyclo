@@ -11,10 +11,6 @@
     const path = String(value || "").trim();
     return path.startsWith("/") && !path.startsWith("//") ? path : "";
   };
-  const safeHttps = (value) => {
-    try { const u = new URL(value); return u.protocol === "https:" ? u.href : ""; }
-    catch { return ""; }
-  };
   const fmtDate = (value, options = { day: "numeric", month: "long", year: "numeric" }) => {
     const date = new Date(value);
     return Number.isNaN(date.getTime()) ? "" : new Intl.DateTimeFormat("fr-FR", options).format(date);
