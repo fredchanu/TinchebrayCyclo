@@ -107,19 +107,6 @@ collections:
                 media_library:
                   config:
                     multiple: false
-              - label: Photos de l'album (facultatif)
-                name: photos
-                widget: list
-                required: false
-                default: []
-                collapsed: true
-                minimize_collapsed: true
-                label_singular: Ajouter une photo
-                hint: "Ajoutez les photos une par une. Elles seront affichées dans un carrousel 3D sur le site."
-                field:
-                  label: Photo de l'album
-                  name: photo
-                  widget: image
               - label: Lien d'inscription (facultatif)
                 name: lien
                 widget: string
@@ -130,6 +117,57 @@ collections:
                 widget: number
                 required: false
                 hint: "La date suffit pour afficher l'événement. Ce champ peut rester vide."
+
+  - name: galeries
+    label: Galeries photos
+    label_singular: Album photo
+    description: "Créer un album par événement : un titre, une couverture et toutes les photos."
+    files:
+      - file: "content/galeries.json"
+        label: Albums photos
+        name: galeries
+        fields:
+          - label: Albums du club
+            name: galeries
+            widget: list
+            label_singular: Créer un album
+            summary: "{{fields.titre}} — {{fields.date}}"
+            collapsed: true
+            add_to_top: true
+            fields:
+              - { label: Titre de l'album, name: titre, widget: string }
+              - label: Date de l'événement
+                name: date
+                widget: datetime
+                default: "{{now}}"
+              - label: Description (facultatif)
+                name: description
+                widget: text
+                required: false
+                rows: 4
+              - label: Photo de couverture (facultatif)
+                name: couverture
+                widget: image
+                required: false
+                media_library:
+                  config:
+                    multiple: false
+              - label: Photos de l'album
+                name: photos
+                widget: list
+                default: []
+                collapsed: true
+                minimize_collapsed: true
+                label_singular: Ajouter une photo
+                hint: "Cliquez sur Ajouter une photo pour chaque image. Les photos seront affichées dans le Cover Flow 3D."
+                field:
+                  label: Photo
+                  name: photo
+                  widget: image
+                  allow_multiple: false
+                  media_library:
+                    config:
+                      multiple: false
 
   - name: photos
     label: Photos du site
