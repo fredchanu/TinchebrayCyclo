@@ -1,0 +1,55 @@
+{
+  "images": {
+    "identite": {
+      "logo": "/assets/logo.png"
+    },
+    "accueil": {
+      "hero": "/assets/hero.webp",
+      "route": "/assets/hero.webp",
+      "vtt": "/images/uploads/img_2838.jpg",
+      "club": "/assets/histoire.webp"
+    },
+    "club": {
+      "hero": "/assets/histoire.webp",
+      "histoire": "/assets/histoire.webp"
+    },
+    "ecole": {
+      "hero": "/assets/hero.webp",
+      "photo": "/assets/hero.webp"
+    },
+    "actualites": {
+      "hero": "/images/uploads/img_2838.jpg"
+    },
+    "evenements": {
+      "hero": "/assets/flyer-rando.png"
+    },
+    "adhesion": {
+      "hero": "/assets/hero.webp",
+      "photo": "/images/uploads/img_2838.jpg"
+    },
+    "contact": {
+      "hero": "/assets/histoire.webp"
+    },
+    "mentions_legales": {
+      "hero": "/assets/histoire.webp"
+    },
+    "partage": "/assets/hero.webp"
+  },
+  "bureau": [
+    {
+      "nom": "Frédéric Chanu",
+      "fonction": "Président et secrétaire",
+      "photo": "/assets/fred.JPG"
+    },
+    {
+      "nom": "Pierre Bazin",
+      "fonction": "Vice-président",
+      "photo": "/assets/pierre.jpg"
+    },
+    {
+      "nom": "Philippe Hamon",
+      "fonction": "Trésorier",
+      "photo": "/assets/philippe.jpg"
+    }
+  ]
+}
