@@ -1,70 +1,68 @@
 backend:
   name: git-gateway
-  branch: main
-  
-locale: 'fr'
+  # Sur la prévisualisation, on isole les publications de la branche principale.
+  branch: refonte
+
+locale: fr
 
 media_folder: "images/uploads"
 public_folder: "/images/uploads"
 
 collections:
-  - name: "actus"
-    label: "Actualités"
+  - name: actus
+    label: Actualités
     files:
       - file: "content/actus.json"
-        label: "Liste des actualités"
-        name: "actus"
+        label: Liste des actualités
+        name: actus
         fields:
-          - label: "Actualités"
-            name: "actus"
-            widget: "list"
+          - label: Actualités
+            name: actus
+            widget: list
             fields:
-              - { label: "Titre", name: "title", widget: "string" }
-              - { label: "URL simplifiée (facultatif)", name: "slug", widget: "string", required: false, hint: "Exemple : retour-tinchbike-2027. Si le champ reste vide, il est calculé à partir du titre." }
-              - { label: "Date", name: "date", widget: "datetime" }
-              - { label: "Texte", name: "text", widget: "text" }
-
-              # 👇 On remplace ici l'ancien champ unique par une liste d'images
-              - label: "Images"
-                name: "images"
-                widget: "list"
+              - { label: Titre, name: title, widget: string }
+              - { label: URL simplifiée, name: slug, widget: string, required: false, hint: "Facultatif. Exemple : retour-tinchbike-2027. Si vide, l'URL est calculée à partir du titre." }
+              - { label: Date, name: date, widget: datetime }
+              - { label: Texte, name: text, widget: text }
+              - { label: Image principale (ancien format), name: image, widget: image, required: false }
+              - label: Galerie photos
+                name: images
+                widget: list
+                required: false
                 field:
-                  label: "Image"
-                  name: "image"
-                  widget: "image"
-                  required: false
+                  label: Photo
+                  name: image
+                  widget: image
 
-
-  - name: "tarifs"
-    label: "Tarifs Licences"
+  - name: tarifs
+    label: Tarifs licences
     files:
-      - label: "Tarifs actuels"
-        name: "tarifs"
-        file: "content/tarifs.json"
+      - label: Tarifs en vigueur
+        name: tarifs
+        file: content/tarifs.json
         fields:
-          - { label: "Année", name: "annee", widget: "string" }
-          - label: "Licences"
-            name: "licences"
-            widget: "list"
+          - { label: Année, name: annee, widget: string }
+          - label: Licences
+            name: licences
+            widget: list
             fields:
-              - { label: "Type", name: "type", widget: "string" }
-              - { label: "Tarif", name: "tarif", widget: "string" }
+              - { label: Catégorie, name: type, widget: string }
+              - { label: Tarif, name: tarif, widget: string }
 
-  - name: "evenements"
-    label: "Événements"
+  - name: evenements
+    label: Événements
     files:
-      - file: "content/evenements.json"
-        label: "Liste des événements"
-        name: "evenements"
+      - file: content/evenements.json
+        label: Liste des événements
+        name: evenements
         fields:
-          - label: "Événements"
-            name: "evenements"
-            widget: "list"
+          - label: Événements
+            name: evenements
+            widget: list
             fields:
-              - { label: "Année", name: "annee", widget: "number" }
-              - { label: "Titre", name: "titre", widget: "string" }
-              - { label: "Date", name: "date", widget: "datetime" }
-              - { label: "Description", name: "description", widget: "text" }
-              - { label: "Image", name: "image", widget: "image", required: false }
-              - { label: "Lien d'inscription (HelloAsso...)", name: "lien", widget: "string", required: false }
-
+              - { label: Année, name: annee, widget: number }
+              - { label: Titre, name: titre, widget: string }
+              - { label: Date et heure, name: date, widget: datetime }
+              - { label: Description, name: description, widget: text }
+              - { label: Affiche ou photo, name: image, widget: image, required: false }
+              - { label: Lien d'inscription (HelloAsso), name: lien, widget: string, required: false }
