@@ -114,7 +114,8 @@ body.tc-home {
 .tc-highlight span:last-child { display: block; margin-top: 2px; color: rgba(255,255,255,.65); font-size: .78rem; }
 
 /* Activités */
-.tc-practice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.tc-practice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 900px; gap: 20px; }
+.tc-practices-two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 850px; }
 .tc-practice-card { position: relative; min-height: 360px; overflow: hidden; border-radius: var(--tc-radius); background: var(--tc-green); color: var(--tc-white); isolation: isolate; }
 .tc-practice-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .55s ease; z-index: -2; }
 .tc-practice-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,.02) 10%, rgba(0,0,0,.76) 100%); }
@@ -220,7 +221,7 @@ body.tc-home {
   .tc-highlight:last-child { border-bottom: 0; }
   .tc-section-heading { display: block; }
   .tc-section-heading p { margin-top: 17px; }
-  .tc-practice-grid { grid-template-columns: 1fr; }
+  .tc-practice-grid, .tc-practices-two { grid-template-columns: 1fr; }
   .tc-practice-card { min-height: 300px; }
   .tc-club-grid { grid-template-columns: 1fr; }
   .tc-club-photo, .tc-club-photo img { min-height: 320px; height: 320px; }
