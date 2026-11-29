@@ -101,7 +101,14 @@
     const archiveRoot = $("#tcEventsArchive");
     if (!upcomingRoot && !archiveRoot) return;
     try {
-      const data = await json("/content/evenements.json");
+      const [data, galleryData] = await Promise.all([
+        json("/content/evenements.json"),
+        json("/content/galeries.json").catch(() => ({ galeries: [] }))
+      ]);
+      const galleryCounts = new Map(
+        (Array.isArray(galleryData.galeries) ? galleryData.galeries : [])
+          .map(album => [slugify(album.titre), Array.isArray(album.photos) ? album.photos.length : 0])
+      );
       const events = (Array.isArray(data.evenements) ? data.evenements : [])
         .filter(e => e.date && !Number.isNaN(new Date(e.date).getTime()))
         .sort((a,b) => new Date(a.date) - new Date(b.date));
@@ -111,7 +118,7 @@
       const card = (e, isPast) => {
         const img = imagePath(e.image);
         const link = safeHttps(e.lien);
-        const photoCount = Array.isArray(e.photos) ? e.photos.map((photo) => imagePath(typeof photo === "string" ? photo : photo?.photo || photo?.image)).filter(Boolean).length : 0;
+        const photoCount = galleryCounts.get(slugify(e.titre)) || 0;
         const galleryLink = photoCount ? `<a class="tc-read-more" href="galerie.html?event=${encodeURIComponent(slugify(e.titre))}">Voir les photos (${photoCount}) ↗</a>` : "";
         return `<article class="tc-event-item">
           ${img ? `<img src="${esc(img)}" alt="${esc(e.titre || "Événement du club")}" loading="lazy">` : ""}
