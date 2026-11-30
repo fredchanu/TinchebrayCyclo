@@ -46,6 +46,23 @@
         }).join("") : '<p class="tc-empty-state">Les membres du bureau seront bientôt présentés ici.</p>';
       }
 
+      const groupPhoto = safeImage(site.photo_benevoles);
+      if (board && groupPhoto) {
+        const figure = document.createElement("figure");
+        figure.className = "tc-volunteers-photo";
+
+        const image = document.createElement("img");
+        image.src = groupPhoto;
+        image.alt = "Photo de groupe des bénévoles de Tinchebray Cyclo";
+        image.loading = "lazy";
+
+        const caption = document.createElement("figcaption");
+        caption.textContent = "Les bénévoles du club";
+
+        figure.append(image, caption);
+        board.insertAdjacentElement("afterend", figure);
+      }
+
       const socialImage = safeImage(getValue(site, "images.partage"));
       const ogImage = document.querySelector('meta[property="og:image"]');
       if (socialImage && ogImage) ogImage.content = new URL(socialImage, window.location.origin).href;
