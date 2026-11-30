@@ -1,6 +1,21 @@
 {
   "galeries": [
     {
+      "titre": "UR360",
+      "date": "2026-06-14T22:23:00",
+      "description": "",
+      "couverture": "/images/uploads/ur 360/IMG_4042.webp",
+      "photos": [
+        "/images/uploads/ur 360/IMG_4040.webp",
+        "/images/uploads/ur 360/IMG_4041.webp",
+        "/images/uploads/ur 360/IMG_4042.webp",
+        "/images/uploads/ur 360/IMG_4043.webp",
+        "/images/uploads/ur 360/IMG_5545.webp",
+        "/images/uploads/ur 360/IMG_5544.webp",
+        "/images/uploads/ur 360/IMG_4044.webp"
+      ]
+    },
+    {
       "titre": "Sortie découverte Route",
       "date": "2026-05-30T22:20:00",
       "description": "",
