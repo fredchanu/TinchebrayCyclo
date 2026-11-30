@@ -81,6 +81,7 @@
     const date = formatDate(event.date, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     root.innerHTML = `
       <article class="tc-event-card">
+
         <div class="tc-event-media">
           ${image ? `<img src="${escapeHtml(image)}" alt="${escapeHtml(event.titre || "Événement du club")}" loading="lazy">` : ""}
         </div>
@@ -95,6 +96,21 @@
           </div>
         </div>
       </article>`;
+
+    // Les affiches verticales doivent rester entièrement visibles sur l'accueil.
+    const eventImage = root.querySelector(".tc-event-media img");
+    if (eventImage) {
+      const adjustImageFit = () => {
+        if (eventImage.naturalHeight > eventImage.naturalWidth * 1.12) {
+          eventImage.closest(".tc-event-media")?.classList.add("tc-event-media--portrait");
+        }
+      };
+      if (eventImage.complete && eventImage.naturalWidth) {
+        adjustImageFit();
+      } else {
+        eventImage.addEventListener("load", adjustImageFit, { once: true });
+      }
+    }
   }
 
   async function loadUpcomingEvent() {
