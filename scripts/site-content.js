@@ -63,6 +63,28 @@
         board.insertAdjacentElement("afterend", figure);
       }
 
+      const footerBottom = document.querySelector(".tc-footer-bottom");
+      if (footerBottom && !document.querySelector(".tc-footer-partners")) {
+        const partners = document.createElement("section");
+        partners.className = "tc-footer-partners";
+        partners.setAttribute("aria-label", "Soutiens et affiliation du club");
+        partners.innerHTML = `
+          <div class="tc-footer-partner">
+            <a class="tc-footer-partner-mark" href="https://www.tinchebray.fr/" target="_blank" rel="noopener noreferrer">
+              <img src="/assets/tinchebray-bocage.svg" alt="Tinchebray Bocage" loading="lazy" decoding="async">
+            </a>
+            <p>Avec le soutien de Tinchebray Bocage</p>
+          </div>
+          <div class="tc-footer-partner">
+            <a class="tc-footer-partner-mark" href="https://ffvelo.fr/" target="_blank" rel="noopener noreferrer">
+              <img src="https://kitcommunication.ffvelo.fr/wp-content/uploads/2026/05/bloc-marque-club-affilie-scaled.png" alt="FFVélo — club affilié" loading="lazy" decoding="async">
+            </a>
+            <p>Club affilié à FFVélo</p>
+            <a class="tc-footer-partner-link" href="https://orne.ffvelo.fr/" target="_blank" rel="noopener noreferrer">Comité départemental de l’Orne</a>
+          </div>`;
+        footerBottom.parentNode.insertBefore(partners, footerBottom);
+      }
+
       const socialImage = safeImage(getValue(site, "images.partage"));
       const ogImage = document.querySelector('meta[property="og:image"]');
       if (socialImage && ogImage) ogImage.content = new URL(socialImage, window.location.origin).href;
