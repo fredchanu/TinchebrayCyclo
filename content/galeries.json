@@ -1,6 +1,31 @@
 {
   "galeries": [
     {
+      "titre": "Point café 15 mars 2026",
+      "date": "2026-03-15T21:26:00",
+      "description": "",
+      "couverture": "/images/uploads/IMG20260315101032.webp",
+      "photos": [
+        "/images/uploads/29c589ee-3eb3-4a34-a128-9fabfe0b9129.webp",
+        "/images/uploads/77e52c86-a89c-487f-b15a-a98dd3b22773.webp",
+        "/images/uploads/98e7220c-585e-4477-8b6a-e65781e3fdf0.webp",
+        "/images/uploads/979f6e3c-768c-48de-a259-2cf1cb78eaaf.webp",
+        "/images/uploads/6646f0a3-69a2-41d4-b127-5b19055a28d6.webp",
+        "/images/uploads/a1abf90e-00f7-4ce3-8dcb-d27aa00c4473.webp",
+        "/images/uploads/a7abcd32-09b7-4cf1-b1f5-edbc18957755.webp",
+        "/images/uploads/acd11619-4630-4a8a-977f-2a4eb3d2d592.webp",
+        "/images/uploads/IMG20260315084647.webp",
+        "/images/uploads/IMG20260315100904.webp",
+        "/images/uploads/IMG20260315101006.webp",
+        "/images/uploads/IMG20260315102243.webp",
+        "/images/uploads/IMG20260315102326.webp",
+        "/images/uploads/IMG20260315103637.webp",
+        "/images/uploads/IMG20260315104515.webp",
+        "/images/uploads/IMG20260315115300.webp",
+        "/images/uploads/IMG20260315115512.webp"
+      ]
+    },
+    {
       "titre": "Sortie fin d'année 2025",
       "date": "2025-12-31T21:23:00",
       "description": "",
