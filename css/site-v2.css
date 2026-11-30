@@ -1218,3 +1218,29 @@ body.tc-lightbox-open { overflow: hidden; }
   .tc-article-detail-gallery img { transition: none !important; }
 }
 
+
+
+/* Accueil : afficher les affiches verticales en entier */
+.tc-event-media--portrait {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  background: #fff;
+}
+.tc-event-media--portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: 720px;
+  object-fit: contain;
+  object-position: center;
+}
+@media (max-width: 760px) {
+  .tc-event-media--portrait img {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+  }
+}
