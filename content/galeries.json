@@ -1,6 +1,17 @@
 {
   "galeries": [
     {
+      "titre": "Sortie fin d'année 2025",
+      "date": "2025-12-31T21:23:00",
+      "description": "",
+      "couverture": "/images/uploads/img_2838.jpg",
+      "photos": [
+        "/images/uploads/IMG_2837.webp",
+        "/images/uploads/IMG_2835.webp",
+        "/images/uploads/IMG_2836.webp"
+      ]
+    },
+    {
       "titre": "Divers Sortie Club",
       "date": "2025-12-01T21:21:00",
       "description": "",
