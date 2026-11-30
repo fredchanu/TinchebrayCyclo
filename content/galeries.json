@@ -1,6 +1,20 @@
 {
   "galeries": [
     {
+      "titre": "Sortie découverte Route et VTT",
+      "date": "2026-10-04T22:52:00",
+      "description": "",
+      "couverture": "/images/uploads/sortie decouverte route et vtt 2026/IMG_5535.webp",
+      "photos": [
+        "/images/uploads/sortie decouverte route et vtt 2026/IMG_5535.webp",
+        "/images/uploads/sortie decouverte route et vtt 2026/IMG_5536.webp",
+        "/images/uploads/sortie decouverte route et vtt 2026/IMG_5537.webp",
+        "/images/uploads/sortie decouverte route et vtt 2026/IMG_5538.webp",
+        "/images/uploads/sortie decouverte route et vtt 2026/IMG_5540.webp",
+        "/images/uploads/sortie decouverte route et vtt 2026/IMG_5539.webp"
+      ]
+    },
+    {
       "titre": "La Tinch'Bike 2026 - partie 3",
       "date": "2026-09-27T18:39:00",
       "description": "",
