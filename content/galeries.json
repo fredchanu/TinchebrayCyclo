@@ -1,6 +1,28 @@
 {
   "galeries": [
     {
+      "titre": "Sortie découverte Route",
+      "date": "2026-05-30T22:20:00",
+      "description": "",
+      "couverture": "/images/uploads/sortie decouverte route 1 - 2026/IMG_5554.webp",
+      "photos": [
+        "/images/uploads/sortie decouverte route 1 - 2026/IMG_5555.webp",
+        "/images/uploads/sortie decouverte route 1 - 2026/IMG_5553.webp"
+      ]
+    },
+    {
+      "titre": "Sortie découverte Route",
+      "date": "2026-05-08T22:11:00",
+      "description": "",
+      "couverture": "/images/uploads/sortie decouverte route 1 - 2026/IMG_5543.webp",
+      "photos": [
+        "/images/uploads/sortie decouverte route 1 - 2026/IMG_5541.webp",
+        "/images/uploads/sortie decouverte route 1 - 2026/IMG_5542.webp",
+        "/images/uploads/sortie decouverte route 1 - 2026/IMG_5543.webp",
+        "/images/uploads/sortie decouverte route 1 - 2026/IMG_5551.webp"
+      ]
+    },
+    {
       "titre": "Sortie découverte VTT",
       "date": "2026-02-01T22:03:00",
       "description": "",
