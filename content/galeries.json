@@ -1,6 +1,35 @@
 {
   "galeries": [
     {
+      "titre": "Journée club",
+      "date": "2026-04-25T21:31:00",
+      "description": "",
+      "couverture": "/images/uploads/f720b847-bda8-471a-869b-748900f5ace3.webp",
+      "photos": [
+        "/images/uploads/46a7f9f5-5f97-4177-b35c-ec2e81f7611d.webp",
+        "/images/uploads/54b8dde7-ae60-40ce-8cfc-99a8e8396b2d.webp",
+        "/images/uploads/1004a24b-6013-45c8-916b-fd7db27c0c02.webp",
+        "/images/uploads/aa176fc8-eddf-4db8-9370-3fb22d3b93f0.webp",
+        "/images/uploads/b888e088-39f2-43b2-abef-fdfaf518d4bf.webp",
+        "/images/uploads/d04e2fa3-262b-4953-b2ee-3f30dc6ab2dc.webp",
+        "/images/uploads/df80591c-aad2-403e-8bcb-fcd43f4ecb0d.webp",
+        "/images/uploads/e7fc07cb-3005-4d76-a93c-89954beb1742.webp",
+        "/images/uploads/e9c28abc-9e4d-445a-9d7b-3986ccb44543.webp",
+        "/images/uploads/fa15c4ec-adf5-4ad9-8e9a-b0928c6d7fd0.webp",
+        "/images/uploads/IMG_3510.webp",
+        "/images/uploads/IMG_3528.webp",
+        "/images/uploads/IMG_4743.webp",
+        "/images/uploads/IMG_20260425_121040.webp",
+        "/images/uploads/IMG_20260425_122022.webp",
+        "/images/uploads/IMG_20260425_122418.webp",
+        "/images/uploads/IMG20260425101703~2.webp",
+        "/images/uploads/IMG20260425112015~2.webp",
+        "/images/uploads/IMG20260425130830.webp",
+        "/images/uploads/IMG20260425130837.webp",
+        "/images/uploads/IMG20260425130848.webp"
+      ]
+    },
+    {
       "titre": "Point café 15 mars 2026",
       "date": "2026-03-15T21:26:00",
       "description": "",
