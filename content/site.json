@@ -1,24 +1,7 @@
 {
   "images": {
-    "contact": {
-      "hero": "/assets/histoire.webp"
-    },
-    "actualites": {
-      "hero": "/images/uploads/img_2838.jpg"
-    },
     "identite": {
       "logo": "/assets/logo.png"
-    },
-    "ecole": {
-      "hero": "/images/uploads/img_2838.jpg",
-      "photo": "/images/uploads/img_4104.jpg"
-    },
-    "evenements": {
-      "hero": "/assets/flyer-rando.png"
-    },
-    "partage": "/assets/hero.webp",
-    "mentions_legales": {
-      "hero": "/assets/histoire.webp"
     },
     "accueil": {
       "hero": "/images/uploads/def0a176-193c-490b-9c2a-15374bdb79c0.jpeg",
@@ -26,23 +9,40 @@
       "vtt": "/images/uploads/img_2838.jpg",
       "club": "/assets/histoire.webp"
     },
-    "adhesion": {
-      "hero": "/assets/hero.webp",
-      "photo": "/images/uploads/img_2838.jpg"
-    },
     "club": {
       "hero": "/assets/histoire.webp",
       "histoire": "/assets/histoire.webp"
     },
+    "ecole": {
+      "hero": "/images/uploads/img_2838.jpg",
+      "photo": "/images/uploads/img_4104.jpg"
+    },
+    "actualites": {
+      "hero": "/images/uploads/img_2838.jpg"
+    },
+    "evenements": {
+      "hero": "/assets/flyer-rando.png"
+    },
+    "adhesion": {
+      "hero": "/assets/hero.webp",
+      "photo": "/images/uploads/img_2838.jpg"
+    },
+    "contact": {
+      "hero": "/assets/histoire.webp"
+    },
     "galerie": {
       "hero": "/assets/hero.webp"
-    }
+    },
+    "mentions_legales": {
+      "hero": "/assets/histoire.webp"
+    },
+    "partage": "/assets/hero.webp"
   },
   "bureau": [
     {
       "nom": "Frédéric Chanu",
       "fonction": "Président et secrétaire",
-      "photo": "/assets/fred.JPG"
+      "photo": "/images/uploads/IMG_4039.webp"
     },
     {
       "nom": "Pierre Bazin",
