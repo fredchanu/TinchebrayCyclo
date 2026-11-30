@@ -254,6 +254,14 @@ collections:
                 media_library:
                   config:
                     multiple: false
+          - label: Photo de groupe des bénévoles
+            name: photo_benevoles
+            widget: image
+            required: false
+            hint: "Ajouter ici une photo de groupe des bénévoles du club."
+            media_library:
+              config:
+                multiple: false
 
   - name: tarifs
     label: Tarifs licences
