@@ -98,7 +98,7 @@ collections:
                 widget: image
                 required: false
                 hint: "Cliquez sur le champ pour choisir une image existante ou téléverser une nouvelle photo depuis votre ordinateur."
-                allow_multiple: false
+                multiple: false
                 media_library:
                   config:
                     multiple: false
