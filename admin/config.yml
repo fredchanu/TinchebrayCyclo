@@ -1,7 +1,7 @@
 backend:
   name: git-gateway
-  # Configuration temporaire pour les tests. À remettre sur main avant publication.
-  branch: refonte
+  # Le CMS secondaire cible lui aussi la branche de production.
+  branch: main
 
 locale: fr
 
