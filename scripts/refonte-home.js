@@ -77,22 +77,28 @@
 
     const image = safeImage(event.image);
     const registration = safeExternalUrl(event.lien);
-    const galleryLink = galleryPhotoCount ? `<a class="tc-button tc-button--outline" href="galerie.html?event=${encodeURIComponent(slugify(event.titre))}">Voir les photos (${galleryPhotoCount})</a>` : "";
+    const galleryLink = galleryPhotoCount
+      ? `<a class="tc-event-quiet-link" href="galerie.html?event=${encodeURIComponent(slugify(event.titre))}">Voir les photos (${galleryPhotoCount})</a>`
+      : "";
     const date = formatDate(event.date, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    const fullDescription = String(event.description || "Les informations complémentaires seront communiquées prochainement.")
+      .replace(/\\s+/g, " ").trim();
+    const excerpt = fullDescription.length > 205
+      ? fullDescription.slice(0, 202).trimEnd() + "…"
+      : fullDescription;
     root.innerHTML = `
       <article class="tc-event-card">
-
         <div class="tc-event-media">
           ${image ? `<img src="${escapeHtml(image)}" alt="${escapeHtml(event.titre || "Événement du club")}" loading="lazy">` : ""}
         </div>
         <div class="tc-event-body">
           <div class="tc-event-date">${escapeHtml(date)}</div>
           <h3>${escapeHtml(event.titre || "Événement Tinchebray Cyclo")}</h3>
-          <p>${escapeHtml(event.description || "Les informations complémentaires seront communiquées prochainement.")}</p>
-          <div class="tc-hero-actions">
-            ${registration ? `<a class="tc-button" href="${escapeHtml(registration)}" target="_blank" rel="noopener noreferrer">Voir l'inscription <span class="tc-arrow">↗</span></a>` : ""}
+          <p>${escapeHtml(excerpt)}</p>
+          <div class="tc-event-home-actions">
+            ${registration ? `<a class="tc-button" href="${escapeHtml(registration)}" target="_blank" rel="noopener noreferrer">S'inscrire <span class="tc-arrow">↗</span></a>` : ""}
+            <a class="tc-event-quiet-link" href="evenements.html">Tous les événements <span aria-hidden="true">→</span></a>
             ${galleryLink}
-            <a class="tc-button tc-button--outline" href="evenements.html">Tous les événements</a>
           </div>
         </div>
       </article>`;
