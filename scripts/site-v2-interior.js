@@ -204,9 +204,24 @@
             '</div>' +
           '</div></article>';
       };
-      if (upcomingRoot) upcomingRoot.innerHTML = upcoming.length
-        ? upcoming.map(event => card(event, false)).join("")
-        : '<p class="tc-empty-state">Aucun événement à venir n’est encore publié. Les prochains rendez-vous seront annoncés ici.</p>';
+      if (upcomingRoot) {
+        upcomingRoot.innerHTML = upcoming.length
+          ? upcoming.map(event => card(event, false)).join("")
+          : '<p class="tc-empty-state">Aucun événement à venir n’est encore publié. Les prochains rendez-vous seront annoncés ici.</p>';
+
+        // Afficher les affiches verticales en entier, sans modifier les photos des archives.
+        upcomingRoot.querySelectorAll(".tc-event-item--upcoming .tc-event-media img").forEach(image => {
+          const adjustPoster = () => {
+            if (!image.naturalWidth || image.naturalHeight <= image.naturalWidth * 1.12) return;
+            image.closest(".tc-event-media")?.classList.add("tc-event-media--portrait");
+          };
+          if (image.complete && image.naturalWidth) {
+            adjustPoster();
+          } else {
+            image.addEventListener("load", adjustPoster, { once: true });
+          }
+        });
+      }
       if (archiveRoot) archiveRoot.innerHTML = past.length
         ? past.map(event => card(event, true)).join("")
         : '<p class="tc-empty-state">Les événements passés seront affichés ici au fil de la saison.</p>';
