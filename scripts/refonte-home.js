@@ -97,14 +97,34 @@
         </div>
       </article>`;
 
-    // Les affiches verticales doivent rester entièrement visibles sur l'accueil.
+    // Les affiches verticales doivent conserver leur format naturel sur ordinateur et mobile.
     const eventImage = root.querySelector(".tc-event-media img");
     if (eventImage) {
       const adjustImageFit = () => {
-        if (eventImage.naturalHeight > eventImage.naturalWidth * 1.12) {
-          eventImage.closest(".tc-event-media")?.classList.add("tc-event-media--portrait");
-        }
+        if (!eventImage.naturalWidth || eventImage.naturalHeight <= eventImage.naturalWidth * 1.12) return;
+        const media = eventImage.closest(".tc-event-media");
+        if (!media) return;
+
+        media.classList.add("tc-event-media--portrait");
+        Object.assign(media.style, {
+          display: "flex",
+          alignItems: "flex-start",
+          justifyContent: "center",
+          height: "auto",
+          minHeight: "0",
+          overflow: "visible"
+        });
+        Object.assign(eventImage.style, {
+          display: "block",
+          width: "100%",
+          height: "auto",
+          minHeight: "0",
+          maxHeight: "none",
+          objectFit: "contain",
+          objectPosition: "center"
+        });
       };
+
       if (eventImage.complete && eventImage.naturalWidth) {
         adjustImageFit();
       } else {
