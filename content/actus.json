@@ -77,25 +77,35 @@
     {
       "title": "Retour sur le Point Café du 15 mars 2026",
       "date": "2026-03-15T00:00:00.000+01:00",
-      "text": "Le dimanche 15 mars, Tinchebray Cyclo a organisé son Point Café sous un beau soleil. Vous avez été 74 participants à venir partager cette matinée avec nous, dont 5 membres d’un club voisin qui ont fait le déplacement.\n\nUn beau moment de rencontre et de convivialité autour du vélo et d’un café. Merci aux bénévoles qui ont préparé et assuré l’accueil, ainsi qu’à tous les participants et au club voisin pour leur présence.",
-      "image": "",
-      "images": [],
+      "text": "Le dimanche 15 mars, Tinchebray Cyclo a organisé son Point Café sous un beau soleil. Vous avez été 74 participants à venir partager cette matinée avec nous, 5 clubs voisin qui ont fait le déplacement.\n\nUn beau moment de rencontre et de convivialité autour du vélo et d’un café. Merci aux bénévoles qui ont préparé et assuré l’accueil, ainsi qu’à tous les participants et au club voisin pour leur présence.",
+      "image": "/images/uploads/point café 2026/IMG20260315103637.webp",
+      "images": [
+        "/images/uploads/point café 2026/6646f0a3-69a2-41d4-b127-5b19055a28d6.webp",
+        "/images/uploads/point café 2026/IMG20260315115512.webp"
+      ],
       "slug": ""
     },
     {
       "title": "Journée club du 25 avril 2026",
       "date": "2026-04-25T00:00:00.000+02:00",
       "text": "Le samedi 25 avril, les adhérents de Tinchebray Cyclo se sont retrouvés pour la journée club, sous une belle météo ensoleillée. Une vingtaine de licenciés ont pris part aux parcours route et VTT.\n\nLa journée s’est ensuite poursuivie au restaurant du Mont de Cerisy, où les compagnes étaient également présentes. Nous étions ainsi une trentaine réunis autour de la table pour partager un bon moment en dehors des sorties habituelles.\n\nMerci à tous les participants et à ceux qui ont contribué à l’organisation de cette journée.",
-      "image": "",
-      "images": [],
+      "image": "/images/uploads/journée club 2026/IMG_4743.webp",
+      "images": [
+        "/images/uploads/journée club 2026/IMG20260425130848.webp",
+        "/images/uploads/journée club 2026/IMG20260425130837.webp",
+        "/images/uploads/journée club 2026/f720b847-bda8-471a-869b-748900f5ace3.webp"
+      ],
       "slug": ""
     },
     {
       "title": "Retour sur la Tinch'Bike 2026",
       "date": "2026-09-27T00:00:00.000+02:00",
-      "text": "Le dimanche 27 septembre, Tinchebray Cyclo a organisé une nouvelle édition de la Tinch’Bike, à Saint-Cornier-des-Landes. Avec une météo ensoleillée, les conditions étaient réunies pour profiter pleinement de cette journée. Cette édition a rassemblé 280 participants.\n\nAu programme : quatre parcours VTT de 19, 21, 24 et 32 km, deux parcours route avec variantes de 27 à 39 km, ainsi qu’une marche de 10 km. Un ravitaillement central permettait à chacun de profiter de sa sortie à son rythme.\n\nLa journée était également placée sous le signe de la solidarité, avec un partenariat au profit d’Octobre Rose. Un grand merci aux bénévoles pour la préparation, le balisage, les ravitaillements et l’accueil, ainsi qu’aux participants et partenaires qui ont contribué à la réussite de cette édition.",
-      "image": "",
-      "images": [],
+      "text": "Le dimanche 27 septembre, Tinchebray Cyclo a organisé une nouvelle édition de la Tinch’Bike, à Saint-Cornier-des-Landes. Avec une météo ensoleillée, les conditions étaient réunies pour profiter pleinement de cette journée. Cette édition a rassemblé 280 participants.\n\nLa journée était également placée sous le signe de la solidarité, avec un partenariat au profit d’Octobre Rose. Un grand merci aux bénévoles pour la préparation, le balisage, les ravitaillements et l’accueil, ainsi qu’aux participants et partenaires qui ont contribué à la réussite de cette édition.",
+      "image": "/images/uploads/tinchbike 2026/456f6e3f-9c3c-4f3d-9396-fabdf65f1928.webp",
+      "images": [
+        "/images/uploads/tinchbike 2026/IMG_3582.webp",
+        "/images/uploads/tinchbike 2026/IMG20260927100357.webp"
+      ],
       "slug": ""
     }
   ]
