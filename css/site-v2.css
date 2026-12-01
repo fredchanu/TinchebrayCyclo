@@ -1245,3 +1245,36 @@ body.tc-lightbox-open { overflow: hidden; }
     max-height: none;
   }
 }
+
+
+/* Page Événements : afficher les affiches verticales en entier */
+.tc-event-list--upcoming .tc-event-media--portrait {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  height: auto;
+  min-height: 0;
+  background: #fff;
+}
+.tc-event-list--upcoming .tc-event-media--portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
+  transform: none !important;
+  transition: none;
+}
+@media (max-width: 760px) {
+  .tc-event-list--upcoming .tc-event-media--portrait {
+    height: auto;
+    min-height: 0;
+  }
+  .tc-event-list--upcoming .tc-event-media--portrait img {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+  }
+}
