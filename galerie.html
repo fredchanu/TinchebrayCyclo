@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#25352D">
+  <meta name="description" content="Retrouvez les albums photos des événements et des sorties de Tinchebray Cyclo.">
+  <meta property="og:title" content="Galerie photos | Tinchebray Cyclo">
+  <meta property="og:description" content="Les événements et les bons moments du club en images.">
+  <meta property="og:image" content="https://tinchebray-cyclo.com/assets/hero.webp">
+  <meta property="og:type" content="website">
+  <title>Galerie photos | Tinchebray Cyclo</title>
+  <link rel="canonical" href="https://tinchebray-cyclo.com/galerie.html">
+  <link rel="icon" type="image/png" href="/assets/favicon/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site-v2.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X9P5T1WTQE"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-X9P5T1WTQE');</script>
+</head>
+<body class="tc-home">
+  <header class="tc-header">
+    <div class="tc-container tc-header-inner">
+      <a class="tc-brand" href="index.html" aria-label="Tinchebray Cyclo, accueil">
+        <img data-site-image="images.identite.logo" src="/assets/logo.png" alt="">
+        <span class="tc-brand-name"><span>Tinchebray</span><span>Cyclo</span></span>
+      </a>
+      <nav class="tc-nav" aria-label="Navigation principale">
+        <a href="presentation.html">Le club</a>
+        <a href="ecole-cyclo.html">École cyclo</a>
+        <a href="evenements.html">Événements</a>
+        <a href="galerie.html" aria-current="page">Galerie photos</a>
+        <a href="actualites.html">Actualités</a>
+        <a href="contact.html">Contact</a>
+        <a class="tc-button" href="adhesion.html">Nous rejoindre <span class="tc-arrow">→</span></a>
+      </nav>
+      <button class="tc-menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="tcMobileNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="tc-mobile-nav" id="tcMobileNav" aria-label="Navigation mobile">
+      <a href="presentation.html">Le club</a>
+      <a href="ecole-cyclo.html">École cyclo</a>
+      <a href="evenements.html">Événements</a>
+      <a href="galerie.html" aria-current="page">Galerie photos</a>
+      <a href="actualites.html">Actualités</a>
+      <a href="contact.html">Contact</a>
+      <a class="tc-button" href="adhesion.html">Nous rejoindre →</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="tc-page-hero" style="--tc-page-image:url('/assets/hero.webp')" data-site-background="images.galerie.hero">
+      <div class="tc-container tc-page-hero-content">
+        <div class="tc-breadcrumb"><a href="index.html">Accueil</a><span>/</span><span id="tcGalleryBreadcrumb">Galerie photos</span></div>
+        <span class="tc-eyebrow" style="color:#FFD700">Les images du club</span>
+        <h1 id="tcGalleryPageTitle">Les bons moments méritent de belles photos.</h1>
+        <p id="tcGalleryPageIntro">Retrouvez les albums de la Tinch'Bike, du Point Café et des événements de Tinchebray Cyclo.</p>
+      </div>
+    </section>
+
+    <section class="tc-section tc-gallery-list-section" id="tcGalleryList">
+      <div class="tc-container">
+        <div class="tc-section-heading">
+          <div><span class="tc-eyebrow">Albums du club</span><h2>À revivre en images.</h2></div>
+          <p>Chaque événement a son album. Choisissez une édition pour faire défiler les photos.</p>
+        </div>
+        <div class="tc-gallery-album-grid" id="tcGalleryAlbums" aria-live="polite">
+          <p class="tc-empty-state">Chargement des albums photos…</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="tc-section tc-gallery-detail-section" id="tcGalleryDetail" hidden>
+      <div class="tc-container">
+        <div class="tc-gallery-detail-heading">
+          <div>
+            <span class="tc-eyebrow">Album photo</span>
+            <h2 id="tcGalleryAlbumTitle"></h2>
+            <p id="tcGalleryAlbumDescription"></p>
+          </div>
+          <div class="tc-gallery-photo-total"><strong id="tcGalleryTotal">0</strong><span>photos</span></div>
+        </div>
+
+        <div class="tc-coverflow-shell">
+          <div class="tc-coverflow-glow" aria-hidden="true"></div>
+          <div class="tc-coverflow-stage" id="tcCoverflowStage" aria-label="Carrousel de photos en 3D"></div>
+          <div class="tc-coverflow-hint"><span class="tc-coverflow-hint-dot"></span> Utilisez les flèches ou faites glisser les photos</div>
+        </div>
+
+        <div class="tc-coverflow-controls">
+          <button class="tc-coverflow-arrow" type="button" id="tcGalleryPrev" aria-label="Photo précédente">←</button>
+          <div class="tc-coverflow-progress">
+            <div class="tc-coverflow-counter"><strong id="tcGalleryCurrent">01</strong><span>/</span><span id="tcGalleryCount">01</span></div>
+            <div class="tc-coverflow-track"><span id="tcGalleryProgress"></span></div>
+          </div>
+          <button class="tc-coverflow-arrow" type="button" id="tcGalleryNext" aria-label="Photo suivante">→</button>
+        </div>
+
+        <div class="tc-gallery-back-row">
+          <a class="tc-button tc-button--light" href="galerie.html">← Tous les albums</a>
+          <button class="tc-gallery-fullscreen" type="button" id="tcGalleryOpen">Agrandir la photo <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+    </section>
+
+    <div class="tc-lightbox" id="tcGalleryLightbox" role="dialog" aria-modal="true" aria-label="Photo en plein écran" hidden>
+      <button class="tc-lightbox-close" type="button" id="tcLightboxClose" aria-label="Fermer">×</button>
+      <button class="tc-lightbox-arrow tc-lightbox-prev" type="button" id="tcLightboxPrev" aria-label="Photo précédente">←</button>
+      <figure class="tc-lightbox-figure">
+        <img id="tcLightboxImage" src="" alt="">
+        <figcaption id="tcLightboxCaption"></figcaption>
+      </figure>
+      <button class="tc-lightbox-arrow tc-lightbox-next" type="button" id="tcLightboxNext" aria-label="Photo suivante">→</button>
+    </div>
+  </main>
+
+  <footer class="tc-footer">
+    <div class="tc-container">
+      <div class="tc-footer-main">
+        <div>
+          <a class="tc-footer-brand" href="index.html">
+            <img data-site-image="images.identite.logo" src="/assets/logo.png" alt="">
+            <strong>Tinchebray<span>Cyclo</span></strong>
+          </a>
+          <p>Un club de vélo à Tinchebray-Bocage, où l’on partage les sorties et le plaisir de rouler ensemble.</p>
+        </div>
+        <div>
+          <h3>Découvrir</h3>
+          <ul>
+            <li><a href="presentation.html">Le club</a></li>
+            <li><a href="ecole-cyclo.html">École cyclo</a></li>
+            <li><a href="actualites.html">Actualités</a></li>
+            <li><a href="evenements.html">Événements</a></li>
+            <li><a href="galerie.html">Galerie photos</a></li>
+            <li><a href="adhesion.html">Nous rejoindre</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Nous contacter</h3>
+          <ul>
+            <li><a href="mailto:tinchebraycyclo61@gmail.com">tinchebraycyclo61@gmail.com</a></li>
+            <li><a href="https://www.facebook.com/profile.php?id=61566866396848" target="_blank" rel="noopener noreferrer">Facebook du club ↗</a></li>
+            <li><span>Boulevard du Midi<br>61800 Tinchebray-Bocage</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="tc-footer-bottom">
+        <p>© <span class="tc-year"></span> Tinchebray Cyclo. Tous droits réservés.</p>
+        <p><a href="mentions-legales.html" target="_blank" rel="noopener noreferrer">Mentions légales</a> · <a href="/admin-sveltia/" target="_blank" rel="noopener noreferrer">Administration</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/scripts/site-content.js" defer></script>
+  <script src="/scripts/refonte-home.js" defer></script>
+  <script src="/scripts/gallery.js" defer></script>
+  <script>document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('.tc-year').forEach(el=>el.textContent=new Date().getFullYear()));</script>
+</body>
+</html>

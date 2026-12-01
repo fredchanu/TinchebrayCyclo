@@ -1,17 +1,21 @@
 {
-  "annee": "2026",
+  "annee": "2027",
   "licences": [
     {
-      "type": "Adulte",
-      "tarif": "42€"
+      "type": "Adulte - Assurance petit Braquet",
+      "tarif": "59 €"
     },
     {
-      "type": "Jeune",
-      "tarif": "17€"
+      "type": "Deuxième licence adulte famille - Assurance petit Braquet",
+      "tarif": "43,50 €"
     },
     {
-      "type": "Couple ",
-      "tarif": "74€"
+      "type": "Jeune de 7 à 17 ans - Assurance petit Braquet",
+      "tarif": "24 €"
+    },
+    {
+      "type": "Moins de 18 ans avec licence EFV",
+      "tarif": "15,50 €"
     }
   ]
 }

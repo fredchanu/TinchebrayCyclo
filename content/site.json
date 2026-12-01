@@ -1,0 +1,59 @@
+{
+  "images": {
+    "identite": {
+      "logo": "/assets/logo.png"
+    },
+    "accueil": {
+      "hero": "/images/uploads/journée club 2026/f720b847-bda8-471a-869b-748900f5ace3.webp",
+      "route": "/images/uploads/divers route 2026/img_4104.jpg",
+      "vtt": "/images/uploads/divers vtt 2026/IMG_5530.webp",
+      "club": "/images/uploads/histoire.webp"
+    },
+    "club": {
+      "hero": "/images/uploads/journée club 2026/54b8dde7-ae60-40ce-8cfc-99a8e8396b2d.webp",
+      "histoire": "/images/uploads/histoire.webp"
+    },
+    "ecole": {
+      "hero": "/images/uploads/divers vtt 2026/img_2838.jpg",
+      "photo": "/images/uploads/divers vtt 2026/IMG_5550.webp"
+    },
+    "actualites": {
+      "hero": "/images/uploads/divers vtt 2026/img_4044.png"
+    },
+    "evenements": {
+      "hero": "/images/uploads/divers vtt 2026/def0a176-193c-490b-9c2a-15374bdb79c0.jpeg"
+    },
+    "adhesion": {
+      "hero": "/images/uploads/journée club 2026/IMG_4743.webp",
+      "photo": "/images/uploads/journée club 2026/IMG_20260425_122022.webp"
+    },
+    "contact": {
+      "hero": "/images/uploads/divers vtt 2026/IMG_3389.webp"
+    },
+    "galerie": {
+      "hero": "/images/uploads/journée club 2026/fa15c4ec-adf5-4ad9-8e9a-b0928c6d7fd0.webp"
+    },
+    "mentions_legales": {
+      "hero": "/images/uploads/histoire.webp"
+    },
+    "partage": "/images/uploads/journée club 2026/IMG_20260425_122022.webp"
+  },
+  "bureau": [
+    {
+      "nom": "Frédéric Chanu",
+      "fonction": "Président et secrétaire",
+      "photo": "/images/uploads/divers vtt 2026/IMG_4039.webp"
+    },
+    {
+      "nom": "Pierre Bazin",
+      "fonction": "Vice-président",
+      "photo": "/assets/pierre.jpg"
+    },
+    {
+      "nom": "Philippe Hamon",
+      "fonction": "Trésorier",
+      "photo": "/assets/philippe.jpg"
+    }
+  ],
+  "photo_benevoles": ""
+}
