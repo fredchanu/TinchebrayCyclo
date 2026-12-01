@@ -82,7 +82,7 @@
       : "";
     const date = formatDate(event.date, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     const fullDescription = String(event.description || "Les informations complémentaires seront communiquées prochainement.")
-      .replace(/\\s+/g, " ").trim();
+      .replace(/\s+/g, " ").trim();
     const excerpt = fullDescription.length > 205
       ? fullDescription.slice(0, 202).trimEnd() + "…"
       : fullDescription;
