@@ -110,6 +110,7 @@ body.tc-home {
 .tc-highlight:first-child { padding-left: 0; }
 .tc-highlight:last-child { border: 0; }
 .tc-highlight-icon { width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center; border-radius: 14px; background: rgba(255,215,0,.14); color: var(--tc-yellow); font-size: 1.2rem; }
+.tc-highlight-icon svg { display: block; width: 27px; height: 27px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .tc-highlight strong { display: block; font-size: .97rem; }
 .tc-highlight span:last-child { display: block; margin-top: 2px; color: rgba(255,255,255,.65); font-size: .78rem; }
 
@@ -164,7 +165,7 @@ body.tc-home {
 
 /* Adhésion */
 .tc-join { position: relative; overflow: hidden; padding: 72px 0; background: var(--tc-yellow); }
-.tc-join::after { content: "TC"; position: absolute; right: 3%; top: -90px; color: rgba(30,30,30,.055); font-size: clamp(15rem, 35vw, 30rem); line-height: 1; font-weight: 900; letter-spacing: -.12em; pointer-events: none; }
+.tc-join::after { content: "TC"; position: absolute; right: clamp(16px, 4vw, 48px); top: 50%; transform: translateY(-50%); z-index: 0; color: rgba(30,30,30,.055); font-size: clamp(5rem, 18vw, 15rem); line-height: .9; font-weight: 900; letter-spacing: -.09em; white-space: nowrap; pointer-events: none; }
 .tc-join-inner { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 35px; }
 .tc-join h2 { max-width: 700px; margin: 9px 0 10px; font-size: clamp(2.1rem, 4vw, 3.6rem); line-height: 1.03; letter-spacing: -.055em; }
 .tc-join p { max-width: 620px; margin: 0; color: rgba(30,30,30,.75); }
