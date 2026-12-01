@@ -74,7 +74,7 @@ body.tc-home {
 /* Hero */
 .tc-hero {
   position: relative; min-height: min(690px, calc(100svh - 82px)); display: flex; align-items: center;
-  overflow: hidden; color: var(--tc-white); background: var(--tc-green-dark) var(--tc-home-hero-image, url('/assets/hero.webp')) center 47% / cover no-repeat;
+  overflow: hidden; color: var(--tc-white); background: var(--tc-green-dark) var(--tc-home-hero-image, none) center 47% / cover no-repeat;
 }
 .tc-hero::before {
   content: ""; position: absolute; inset: 0;
