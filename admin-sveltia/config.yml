@@ -1,7 +1,7 @@
 backend:
   name: github
   repo: fredchanu/TinchebrayCyclo
-  branch: refonte
+  branch: main
   auth_methods: [token]
 
 locale: fr
