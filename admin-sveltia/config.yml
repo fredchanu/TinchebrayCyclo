@@ -255,11 +255,11 @@ collections:
                 media_library:
                   config:
                     multiple: false
-          - label: Photo de groupe des bénévoles
+          - label: Photo du groupe du bureau
             name: photo_benevoles
             widget: image
             required: false
-            hint: "Ajouter ici une photo de groupe des bénévoles du club."
+            hint: "Sélectionner ici une photo réunissant les membres du bureau."
             media_library:
               config:
                 multiple: false
