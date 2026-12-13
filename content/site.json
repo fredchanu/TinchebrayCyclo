@@ -41,18 +41,33 @@
   "bureau": [
     {
       "nom": "Frédéric Chanu",
-      "fonction": "Président et secrétaire",
+      "fonction": "Président",
       "photo": "/images/uploads/divers vtt 2026/IMG_4039.webp"
     },
     {
       "nom": "Pierre Bazin",
       "fonction": "Vice-président",
-      "photo": "/assets/pierre.jpg"
+      "photo": "/images/uploads/Sortie route 14 juillet 2026/IMG_4122.webp"
     },
     {
       "nom": "Philippe Hamon",
       "fonction": "Trésorier",
-      "photo": "/assets/philippe.jpg"
+      "photo": "/images/uploads/Sortie route 14 juillet 2026/IMG_4118.webp"
+    },
+    {
+      "nom": "Manu Defreval",
+      "fonction": "Secrétaire",
+      "photo": "/images/uploads/IMG_5664.webp"
+    },
+    {
+      "nom": "Cyril Le boucher",
+      "fonction": "Référent Route",
+      "photo": "/images/uploads/Sortie route 14 juillet 2026/IMG_4124.webp"
+    },
+    {
+      "nom": "Philippe Pelluet",
+      "fonction": "Référent VTT",
+      "photo": "/images/uploads/IMG_5662.webp"
     }
   ],
   "photo_benevoles": ""
