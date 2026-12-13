@@ -53,13 +53,10 @@
 
         const image = document.createElement("img");
         image.src = groupPhoto;
-        image.alt = "Photo de groupe des bénévoles de Tinchebray Cyclo";
+        image.alt = "Photo du groupe du bureau de Tinchebray Cyclo";
         image.loading = "lazy";
 
-        const caption = document.createElement("figcaption");
-        caption.textContent = "Les bénévoles du club";
-
-        figure.append(image, caption);
+        figure.append(image);
         board.insertAdjacentElement("afterend", figure);
       }
 
