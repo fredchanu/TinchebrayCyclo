@@ -189,7 +189,7 @@ collections:
                 fields:
                   - { label: Grande photo de la page, name: hero, widget: image, required: false }
                   - { label: Photo historique, name: histoire, widget: image, required: false }
-              - label: Page École cyclo
+              - label: Page École VTT
                 name: ecole
                 widget: object
                 collapsed: true
